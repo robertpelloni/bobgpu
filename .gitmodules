@@ -1,0 +1,15 @@
+[submodule "libs/vulkan-headers"]
+	path = libs/vulkan-headers
+	url = https://github.com/KhronosGroup/Vulkan-Headers.git
+[submodule "libs/wgpu"]
+	path = libs/wgpu
+	url = https://github.com/gfx-rs/wgpu.git
+[submodule "libs/bgfx"]
+	path = libs/bgfx
+	url = https://github.com/bkaradzic/bgfx.git
+[submodule "libs/glslang"]
+	path = libs/glslang
+	url = https://github.com/KhronosGroup/glslang.git
+[submodule "libs/spirv-tools"]
+	path = libs/spirv-tools
+	url = https://github.com/KhronosGroup/SPIRV-Tools.git
