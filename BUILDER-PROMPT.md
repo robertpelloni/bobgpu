@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja for the Khronos line; cargo for wgpu; bgfx uses its own GENie-generated projects (or its CMake option). A Vulkan-capable driver or a software rasterizer (lavapipe/SwiftShader) is required for any runtime verification.
+
+## Build order (against the pinned references)
+1. `libs/vulkan-headers` (CMake install — everything else includes against it). 2. `libs/glslang`. 3. `libs/spirv-tools` (needs SPIRV-Headers, which its build fetches/pins itself). 4. `libs/bgfx` (against the built glslang/SPIRV line). 5. `libs/wgpu` (cargo build) last — it is a parallel implementation, not a layer on the others.
+
+## Entry points
+Khronos libs: `cmake -S . -B build -G Ninja && ninja -C build`. wgpu: `cargo build`. bgfx: `.build` via its GENie flow or `-DBGFX_BUILD_EXAMPLES` CMake path.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own tests green. 3. Shader round-trip: compile a known GLSL shader with the built glslang, optimize with SPIRV-Tools, validate — the artefact diff is the evidence. 4. A headless Vulkan probe (software rasterizer acceptable) reporting device properties.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
